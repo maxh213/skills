@@ -48,6 +48,7 @@ plugins/prompt-manager/
     prompt-manager-full-run/
     task-to-clickup/     # TASK-<slug>.md -> current sprint (assigned) or PM TRIAGE (unassigned)
     guide-me/            # task-context dive, one plain-English paragraph out
+    sprint-demo/         # end-of-sprint demo deck: evidence, Slides artifact, recordings, animations
 
 plugins/scout/
   plugin.json
@@ -89,3 +90,5 @@ Secrets are read from `~/.config/workstation/config.toml` at runtime (mode 0600)
 `/task-to-clickup TASK-<slug>.md` files a task file into ClickUp: the current sprint (assigned to you, status `backlog`) or the PM TRIAGE queue (unassigned). It asks for sprint points and MoSCoW, proposes Field of work, Project name, Project category and a one-line Definition of Done from the file, and creates the task only after you confirm. The triage list id is `clickup.triage_list` in the credential catalog.
 
 `/guide-me GLOBAL-XXXXX` runs the whole `task-context` dive and answers in one plain-English paragraph: what is wrong, where (one file link), the fix with its one caution, and whether anyone has started it. Shaped by the [i-have-adhd](https://github.com/ayghri/i-have-adhd) rules, then cut further: no steps, no estimates, nothing the reader will not read.
+
+`/sprint-demo` builds the end-of-sprint demo deck as a claude.ai Slides artifact for a non-technical audience. It digests the sprint from ClickUp, GitHub, Slack and live measurements, carries over the previous demo deck's look and outline, and adds real screenshots, genuine screen recordings (real mouse and keyboard input in a hidden browser) and frame-by-frame explainer animations. Every claim is traced in the speaker notes. Its scripts need Chromium (Playwright's), Xvfb, ffmpeg, node, xdotool, ImageMagick and Pillow; it uses the `[clickup]` and `[slack]` tokens.
